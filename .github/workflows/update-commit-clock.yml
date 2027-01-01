@@ -1,0 +1,38 @@
+name: Update solar commit clock
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/build_commit_clock.py'
+      - '.github/workflows/update-commit-clock.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-solar-commit-clock
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate SVGs from public GitHub commits
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/build_commit_clock.py --user "${{ github.repository_owner }}"
+      - name: Commit refreshed artwork
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .readme/commit-clock-day.svg .readme/commit-clock-night.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh solar commit clock'
+            git push
+          fi
