@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the illustrated celestial profile assets with Python's standard library."""
 from pathlib import Path
-import math, random, html, shutil, subprocess, sys
+import math, random, html, shutil, subprocess, sys, json, textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".readme"
@@ -135,21 +135,141 @@ def toolkit(c):
         body+=f'<path d="M349 {y+30}H959" stroke="{line}" stroke-width=".6" opacity=".8"/>'
     return wrap(1000,276,body,"Technology constellation","Core languages: Python and Rust. AI and ML: PyTorch, ONNX Runtime, Whisper, OpenCV and RAG. Linux systems: Wayland, systemd, PAM, D-Bus, evdev/uinput. Backend and engineering: FastAPI, SQLite, Git, profiling and testing.")
 
+
+def lines(value, width=78):
+    return textwrap.wrap(value, width=width, break_long_words=False, break_on_hyphens=False)
+
+
+def panel_frame(c,h):
+    paper,edge,gold=(c[k] for k in ("paper","gold2","gold"))
+    return (f'<rect x="1" y="1" width="998" height="{h-2}" rx="5" fill="{paper}" stroke="{edge}"/>'
+            f'<rect x="10" y="10" width="980" height="{h-20}" rx="2" fill="none" stroke="{edge}" stroke-width=".65"/>'
+            f'<path d="M18 38V18H38 M962 18H982V38 M18 {h-38}V{h-18}H38 M962 {h-18}H982V{h-38}" fill="none" stroke="{gold}" stroke-width="1.2"/>')
+
+
+def about_panel(c,content):
+    ink,soft,gold,line=(c[k] for k in ("ink","soft","gold","line"))
+    body_lines=[lines(p,77) for p in content]
+    h=43+sum(len(p)*30+19 for p in body_lines)+16
+    body=panel_frame(c,h)
+    # A subtle gutter of orbital ink and paragraph marks, like a manuscript margin.
+    body+=f'<g fill="none" stroke="{line}" stroke-width=".85"><path d="M49 45V{h-45}"/><circle cx="49" cy="45" r="10"/><circle cx="49" cy="{h-45}" r="10"/></g>'
+    body+=star(49,45,7,gold)+star(49,h-45,7,gold)
+    y=49
+    for idx,paragraph in enumerate(body_lines):
+        if idx:
+            body+=f'<path d="M77 {y-26}h40" stroke="{gold}" stroke-width=".7"/>'+star(124,y-26,3,gold)
+            y+=2
+        for row in paragraph:
+            body+=txt(77,y,row,22,ink,400,family="Arial,Helvetica,sans-serif")
+            y+=30
+        y+=19
+    return wrap(1000,h,body,"About me"," ".join(content))
+
+
+def project_sigil(c,key,x,y):
+    gold,line,planet=(c[k] for k in ("gold","line","planet"))
+    s=f'<g transform="translate({x} {y})" fill="none" stroke="{gold}" stroke-width="1.2"><circle r="20"/><circle r="25" stroke="{line}" stroke-dasharray="1.5 4"/></g>'
+    if key=="ai-ml":
+        # Five points of a small connected star chart, not a corporate icon.
+        pts=[(-12,-7),(-3,10),(7,-12),(13,5),(1,0)]
+        s+=f'<g transform="translate({x} {y})" stroke="{gold}" fill="none" stroke-width=".9"><path d="M-12 -7L1 0 7 -12M1 0L-3 10M1 0L13 5"/></g>'
+        for a,b in pts: s+=star(x+a,y+b,3.2,gold)
+    elif key=="linux-apps":
+        s+=f'<g transform="translate({x} {y})" fill="none" stroke="{gold}"><circle r="8" fill="{planet}"/><ellipse rx="19" ry="7" transform="rotate(-35)"/><circle cx="15" cy="-10" r="2" fill="{gold}"/></g>'
+    else:
+        s+=f'<path d="M{x+4} {y-13} A14 14 0 1 0 {x+4} {y+13} A16 16 0 0 1 {x+4} {y-13}Z" fill="{gold}"/>'+star(x+10,y-5,5,gold)
+    return s
+
+
+def project_panel(c,group):
+    ink,soft,gold,line,edge=(c[k] for k in ("ink","soft","gold","line","gold2"))
+    layouts=[(p,lines(p["description"],82)) for p in group["projects"]]
+    heights=[52+len(d)*28+14 for _,d in layouts]
+    h=94+sum(heights)+8
+    body=panel_frame(c,h)
+    body+=project_sigil(c,group["key"],49,45)
+    body+=txt(90,56,group["title"],39,ink,700)
+    body+=f'<path d="M27 83H968" stroke="{edge}" stroke-width=".8"/><path d="M27 86H968" stroke="{gold}" stroke-width=".45" opacity=".7"/>'
+    # Individual entries share a margin and a single constellation line instead of cards.
+    nodes=[]
+    y=122
+    for i,(project,desc) in enumerate(layouts):
+        nodes.append((49,y-9))
+        body+=txt(76,y,project["name"],30,gold,700)
+        y+=29
+        for row in desc:
+            body+=txt(76,y,row,21,ink,400,family="Arial,Helvetica,sans-serif")
+            y+=28
+        if i<len(layouts)-1:
+            body+=f'<path d="M76 {y+2}H954" stroke="{line}" stroke-width=".7" opacity=".8"/>'
+        y+=37
+    body+=f'<path d="M49 {nodes[0][1]}V{nodes[-1][1]}" fill="none" stroke="{edge}" stroke-width="1"/>'
+    for x,y in nodes:
+        body+=f'<circle cx="{x}" cy="{y}" r="9" fill="{c["paper"]}" stroke="{edge}" stroke-width=".8"/>'+star(x,y,6,gold)
+    desc="; ".join(p["name"]+" — "+p["description"] for p,_ in layouts)
+    return wrap(1000,h,body,group["title"],desc)
+
+
+def picture(key,alt):
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/{key}-night.svg">'
+            f'<source media="(prefers-color-scheme: light)" srcset=".readme/{key}-day.svg">'
+            f'<img src=".readme/{key}-night.svg" width="100%" alt="{html.escape(alt,quote=True)}"></picture>')
+
+
+def sync_profile_readme(content):
+    """Update only the marked SVG sections and their accessible native-text fallback."""
+    p=ROOT/"README.md"
+    original=p.read_text(encoding="utf8")
+    start="<!-- profile-panels:start -->"
+    end="<!-- profile-panels:end -->"
+    if original.count(start)!=1 or original.count(end)!=1:
+        raise SystemExit("README profile-panel markers are missing or ambiguous")
+    pre,remainder=original.split(start,1)
+    _,post=remainder.split(end,1)
+    a=content["about"]
+    chunks=[f'<h2>{picture("about","About me")}</h2>',picture("about-panel"," ".join(a)),
+            f'<h2>{picture("projects","Things I’ve built")}</h2>']
+    for g in content["groups"]:
+        label=g["title"]+": "+"; ".join(p["name"]+" — "+p["description"] for p in g["projects"])
+        chunks.append(picture(g["key"]+"-panel",label))
+        chunks.append(" · ".join(f'[{p["name"]}]({p["url"]})' for p in g["projects"]))
+    chunks.append("[See all my repositories →](https://github.com/MSpider3?tab=repositories)")
+    fallback=["<details>","<summary>Read the plain-text version</summary>","","### About me","",*sum(([p,""] for p in a),[])]
+    for g in content["groups"]:
+        fallback.extend(["### "+g["title"],""])
+        fallback.extend(f'- **[{p["name"]}]({p["url"]})** — {p["description"]}' for p in g["projects"])
+        fallback.append("")
+    fallback.append("</details>")
+    chunks.append("\n".join(fallback))
+    p.write_text(pre+start+"\n\n"+"\n\n".join(chunks)+"\n\n"+end+post,encoding="utf8")
+
+
+
+PROFILE = json.loads((OUT/"profile-content.json").read_text(encoding="utf8"))
+
 for mode,c in PALETTES.items():
     (OUT/f"header-{mode}.svg").write_text(hero(c,mode),encoding="utf-8")
     for id,name,sigil in [("about","About me","moon"),("projects","Things I've built","star"),("interests","What I'm exploring","orbit"),("desktop","My Linux setup","compass")]:
       (OUT/f"{id}-{mode}.svg").write_text(heading(c,name,sigil),encoding="utf-8")
     (OUT/f"divider-{mode}.svg").write_text(footer(c),encoding="utf-8")
     (OUT/f"toolkit-{mode}.svg").write_text(toolkit(c),encoding="utf-8")
+    (OUT/f"about-panel-{mode}.svg").write_text(about_panel(c,PROFILE["about"]),encoding="utf-8")
+    for group in PROFILE["groups"]:
+        (OUT/f"{group['key']}-panel-{mode}.svg").write_text(project_panel(c,group),encoding="utf-8")
 
 # Optional: convert typography into vector outlines so the artwork looks the same
 # even on machines without Cormorant Garamond. Requires Inkscape and the font.
+# The content panels retain editable text and use system font fallbacks.
 if "--outline" in sys.argv:
     if not shutil.which("inkscape"):
         raise SystemExit("Inkscape is required for --outline")
     for f in OUT.glob("*.svg"):
-        if f.name.startswith("commit-clock-") or "<text " not in f.read_text():
+        if f.name.startswith("commit-clock-") or "-panel-" in f.name or "<text " not in f.read_text():
             continue
         dest=f.with_suffix(".outline.svg")
         subprocess.run(["inkscape",str(f),"--export-text-to-path","--export-plain-svg",f"--export-filename={dest}"],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         dest.replace(f)
+
+if "--update-readme" in sys.argv:
+    sync_profile_readme(PROFILE)
