@@ -113,11 +113,34 @@ def footer(c):
     body=f'<path d="M32 21H465M535 21H968" stroke="{c["line"]}" stroke-width=".9"/><path d="M32 24H465M535 24H968" stroke="{c["gold"]}" stroke-width=".45"/><g fill="none" stroke="{c["gold"]}"><circle cx="500" cy="22" r="13"/><ellipse cx="500" cy="22" rx="26" ry="8" transform="rotate(-20 500 22)"/></g>'+star(500,22,9,c["gold"])
     return wrap(1000,44,body,"Celestial divider","")
 
+
+
+def toolkit(c):
+    """A small, non-ranked map of the tools used in my public projects."""
+    paper,ink,soft,gold,edge,line=(c[k] for k in ("paper","ink","soft","gold","gold2","line"))
+    body=f'<rect x="1" y="1" width="998" height="274" rx="5" fill="{paper}" stroke="{edge}"/><rect x="10" y="10" width="980" height="256" rx="2" fill="none" stroke="{edge}" stroke-width=".65"/>'
+    # Three constellations branch from the two languages used across my work.
+    body+=f'<g fill="none" stroke="{edge}" stroke-width="1"><path d="M185 97L257 97 285 65H316M185 139H258L285 137H316M185 181L257 181 285 209H316"/><circle cx="143" cy="139" r="70" stroke-dasharray="2 6"/><circle cx="143" cy="139" r="60"/></g>'
+    body+=star(143,75,5,gold)+star(143,203,5,gold)
+    body+=txt(143,130,"Python",30,ink,700,anchor="middle")+txt(143,163,"Rust",30,ink,700,anchor="middle")
+    body+=txt(143,239,"CORE LANGUAGES",10,soft,600,spacing=1.1,anchor="middle",family="Arial,Helvetica,sans-serif")
+    # All text is actual technology (not ratings or inflated proficiency percentages).
+    for y,label,values in [
+        (65,"AI & ML",["PyTorch","ONNX Runtime","Whisper","OpenCV","RAG"]),
+        (137,"Linux systems",["Wayland","systemd","PAM","D-Bus","evdev/uinput"]),
+        (209,"Backend & engineering",["FastAPI","SQLite","Git","profiling","testing"]),
+    ]:
+        body+=star(325,y,10,gold)+txt(349,y-7,label,25,ink,700)
+        body+=txt(349,y+18," · ".join(values),18,soft,400,family="Arial,Helvetica,sans-serif")
+        body+=f'<path d="M349 {y+30}H959" stroke="{line}" stroke-width=".6" opacity=".8"/>'
+    return wrap(1000,276,body,"Technology constellation","Core languages: Python and Rust. AI and ML: PyTorch, ONNX Runtime, Whisper, OpenCV and RAG. Linux systems: Wayland, systemd, PAM, D-Bus, evdev/uinput. Backend and engineering: FastAPI, SQLite, Git, profiling and testing.")
+
 for mode,c in PALETTES.items():
     (OUT/f"header-{mode}.svg").write_text(hero(c,mode),encoding="utf-8")
     for id,name,sigil in [("about","About me","moon"),("projects","Things I've built","star"),("interests","What I'm exploring","orbit"),("desktop","My Linux setup","compass")]:
       (OUT/f"{id}-{mode}.svg").write_text(heading(c,name,sigil),encoding="utf-8")
     (OUT/f"divider-{mode}.svg").write_text(footer(c),encoding="utf-8")
+    (OUT/f"toolkit-{mode}.svg").write_text(toolkit(c),encoding="utf-8")
 
 # Optional: convert typography into vector outlines so the artwork looks the same
 # even on machines without Cormorant Garamond. Requires Inkscape and the font.
@@ -125,7 +148,7 @@ if "--outline" in sys.argv:
     if not shutil.which("inkscape"):
         raise SystemExit("Inkscape is required for --outline")
     for f in OUT.glob("*.svg"):
-        if "<text " not in f.read_text():
+        if f.name.startswith("commit-clock-") or "<text " not in f.read_text():
             continue
         dest=f.with_suffix(".outline.svg")
         subprocess.run(["inkscape",str(f),"--export-text-to-path","--export-plain-svg",f"--export-filename={dest}"],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
