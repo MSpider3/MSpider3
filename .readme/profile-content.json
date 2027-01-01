@@ -1,0 +1,72 @@
+{
+  "about": [
+    "I like making software that I actually want to use. Most of the time that means Linux apps, AI stuff, or something that either doesn't exist yet or doesn't run well on my laptop.",
+    "I'm from Jaipur, India. I finished my BCA in AI & Data Science and am currently pursuing my MCA through IIIT Ranchi and IIT Patna. Most of my work is in Python and Rust.",
+    "I still develop and test a lot of my software on a dual-core Intel i3 with integrated graphics, which is probably why I care so much about optimization."
+  ],
+  "groups": [
+    {
+      "key": "ai-ml",
+      "title": "AI & ML",
+      "projects": [
+        {
+          "name": "AudiobookMaker",
+          "url": "https://github.com/MSpider3/AudiobookMaker",
+          "description": "Turning books into audiobooks using local TTS models, with chapter processing, audio mastering and resumable generation."
+        },
+        {
+          "name": "AEGIS",
+          "url": "https://github.com/MSpider3/AEGIS",
+          "description": "Offline image protection research using adversarial face cloaking, invisible watermarking and Python/Rust."
+        },
+        {
+          "name": "Quantum Tutor",
+          "url": "https://github.com/MSpider3/Quantum_Tutor_Chatbot",
+          "description": "A RAG-based quantum computing tutor I built during the IBM Research Global Mentorship Program (2025)."
+        }
+      ]
+    },
+    {
+      "key": "linux-apps",
+      "title": "Linux system applications",
+      "projects": [
+        {
+          "name": "ZOLA",
+          "url": "https://github.com/MSpider3/ZOLA-Voice-typing-for-Linux",
+          "description": "Local voice typing for Wayland, designed to run on modest hardware."
+        },
+        {
+          "name": "Sentinel Recreated",
+          "url": "https://github.com/MSpider3/Sentinel-Recreated",
+          "description": "Face authentication for Linux with Rust, ONNX models, anti-spoofing and PAM integration."
+        },
+        {
+          "name": "Tempo",
+          "url": "https://github.com/MSpider3/Tempo",
+          "description": "A video editor for people whose laptops aren't particularly good at video editing. Still in alpha."
+        },
+        {
+          "name": "WayKVM",
+          "url": "https://github.com/MSpider3/WayKVM",
+          "description": "Sharing a keyboard and mouse between Linux and Windows over an encrypted connection."
+        }
+      ]
+    },
+    {
+      "key": "side-projects",
+      "title": "Personal side projects",
+      "projects": [
+        {
+          "name": "My AI Skills",
+          "url": "https://github.com/MSpider3/my-ai-skills",
+          "description": "My own AI agent development workflows and curated skills, including CodeMap, Swarm, Skill Select and Prompt Improvement."
+        },
+        {
+          "name": "Phainon Niri rice",
+          "url": "https://github.com/MSpider3/Phainon_niri_rice",
+          "description": "Three fantasy-inspired desktop forms built on Niri and DankMaterialShell."
+        }
+      ]
+    }
+  ]
+}
