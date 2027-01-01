@@ -1,19 +1,42 @@
-<!-- Static art: python3 tools/build_art.py --outline; contribution clock: tools/build_commit_clock.py -->
+<!-- Static art and profile panels: edit .readme/profile-content.json then python3 tools/build_art.py --outline --update-readme; contribution clock: tools/build_commit_clock.py -->
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".readme/header-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/header-day.svg"><img src=".readme/header-night.svg" width="100%" alt="Mehul Golecha / MSpider3 — AI, Linux and things I make. Python, Rust, open source."></picture>
 
 </div>
 
+<!-- profile-panels:start -->
+
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/about-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/about-day.svg"><img src=".readme/about-night.svg" width="100%" alt="About me"></picture></h2>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/about-panel-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/about-panel-day.svg"><img src=".readme/about-panel-night.svg" width="100%" alt="I like making software that I actually want to use. Most of the time that means Linux apps, AI stuff, or something that either doesn&#x27;t exist yet or doesn&#x27;t run well on my laptop. I&#x27;m from Jaipur, India. I finished my BCA in AI &amp; Data Science and am currently pursuing my MCA through IIIT Ranchi and IIT Patna. Most of my work is in Python and Rust. I still develop and test a lot of my software on a dual-core Intel i3 with integrated graphics, which is probably why I care so much about optimization."></picture>
+
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/projects-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/projects-day.svg"><img src=".readme/projects-night.svg" width="100%" alt="Things I’ve built"></picture></h2>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/ai-ml-panel-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/ai-ml-panel-day.svg"><img src=".readme/ai-ml-panel-night.svg" width="100%" alt="AI &amp; ML: AudiobookMaker — Turning books into audiobooks using local TTS models, with chapter processing, audio mastering and resumable generation.; AEGIS — Offline image protection research using adversarial face cloaking, invisible watermarking and Python/Rust.; Quantum Tutor — A RAG-based quantum computing tutor I built during the IBM Research Global Mentorship Program (2025)."></picture>
+
+[AudiobookMaker](https://github.com/MSpider3/AudiobookMaker) · [AEGIS](https://github.com/MSpider3/AEGIS) · [Quantum Tutor](https://github.com/MSpider3/Quantum_Tutor_Chatbot)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/linux-apps-panel-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/linux-apps-panel-day.svg"><img src=".readme/linux-apps-panel-night.svg" width="100%" alt="Linux system applications: ZOLA — Local voice typing for Wayland, designed to run on modest hardware.; Sentinel Recreated — Face authentication for Linux with Rust, ONNX models, anti-spoofing and PAM integration.; Tempo — A video editor for people whose laptops aren&#x27;t particularly good at video editing. Still in alpha.; WayKVM — Sharing a keyboard and mouse between Linux and Windows over an encrypted connection."></picture>
+
+[ZOLA](https://github.com/MSpider3/ZOLA-Voice-typing-for-Linux) · [Sentinel Recreated](https://github.com/MSpider3/Sentinel-Recreated) · [Tempo](https://github.com/MSpider3/Tempo) · [WayKVM](https://github.com/MSpider3/WayKVM)
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/side-projects-panel-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/side-projects-panel-day.svg"><img src=".readme/side-projects-panel-night.svg" width="100%" alt="Personal side projects: My AI Skills — My own AI agent development workflows and curated skills, including CodeMap, Swarm, Skill Select and Prompt Improvement.; Phainon Niri rice — Three fantasy-inspired desktop forms built on Niri and DankMaterialShell."></picture>
+
+[My AI Skills](https://github.com/MSpider3/my-ai-skills) · [Phainon Niri rice](https://github.com/MSpider3/Phainon_niri_rice)
+
+[See all my repositories →](https://github.com/MSpider3?tab=repositories)
+
+<details>
+<summary>Read the plain-text version</summary>
+
+### About me
 
 I like making software that I actually want to use. Most of the time that means Linux apps, AI stuff, or something that either doesn't exist yet or doesn't run well on my laptop.
 
 I'm from Jaipur, India. I finished my BCA in AI & Data Science and am currently pursuing my MCA through IIIT Ranchi and IIT Patna. Most of my work is in Python and Rust.
 
 I still develop and test a lot of my software on a dual-core Intel i3 with integrated graphics, which is probably why I care so much about optimization.
-
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/projects-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/projects-day.svg"><img src=".readme/projects-night.svg" width="100%" alt="Things I&#x27;ve built"></picture></h2>
 
 ### AI & ML
 
@@ -33,7 +56,9 @@ I still develop and test a lot of my software on a dual-core Intel i3 with integ
 - **[My AI Skills](https://github.com/MSpider3/my-ai-skills)** — My own AI agent development workflows and curated skills, including CodeMap, Swarm, Skill Select and Prompt Improvement.
 - **[Phainon Niri rice](https://github.com/MSpider3/Phainon_niri_rice)** — Three fantasy-inspired desktop forms built on Niri and DankMaterialShell.
 
-[See all my repositories →](https://github.com/MSpider3?tab=repositories)
+</details>
+
+<!-- profile-panels:end -->
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/interests-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/interests-day.svg"><img src=".readme/interests-night.svg" width="100%" alt="What I&#x27;m exploring"></picture></h2>
 
