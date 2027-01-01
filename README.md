@@ -1,4 +1,4 @@
-<!-- Rebuild the celestial SVG illustrations: python3 tools/build_art.py --outline -->
+<!-- Static art: python3 tools/build_art.py --outline; contribution clock: tools/build_commit_clock.py -->
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".readme/header-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/header-day.svg"><img src=".readme/header-night.svg" width="100%" alt="Mehul Golecha / MSpider3 — AI, Linux and things I make. Python, Rust, open source."></picture>
@@ -15,23 +15,23 @@ I still develop and test a lot of my software on a dual-core Intel i3 with integ
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/projects-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/projects-day.svg"><img src=".readme/projects-night.svg" width="100%" alt="Things I&#x27;ve built"></picture></h2>
 
-**[ZOLA](https://github.com/MSpider3/ZOLA-Voice-typing-for-Linux)** — I wanted voice typing on Linux that worked on Wayland without needing a powerful GPU or sending recordings to the cloud. So I started building my own.
+### AI & ML
 
-<a href="https://github.com/MSpider3/ZOLA-Voice-typing-for-Linux"><img src="https://raw.githubusercontent.com/MSpider3/ZOLA-Voice-typing-for-Linux/main/docs/preview/zola_dashboard.png" width="100%" alt="Actual ZOLA voice typing dashboard"></a>
+- **[AudiobookMaker](https://github.com/MSpider3/AudiobookMaker)** — Turning books into audiobooks using local TTS models, with chapter processing, audio mastering and resumable generation.
+- **[AEGIS](https://github.com/MSpider3/AEGIS)** — Offline image protection research using adversarial face cloaking, invisible watermarking and Python/Rust.
+- **[Quantum Tutor](https://github.com/MSpider3/Quantum_Tutor_Chatbot)** — A RAG-based quantum computing tutor I built during the IBM Research Global Mentorship Program (2025).
 
-**[AudiobookMaker](https://github.com/MSpider3/AudiobookMaker)** — Turning books into audiobooks using local TTS models. It has grown from a simple generator into a pipeline for narration, chapter processing, audio mastering and resuming interrupted jobs.
+### Linux system applications
 
-**[Sentinel Recreated](https://github.com/MSpider3/Sentinel-Recreated)** — Face authentication for Linux, using Rust and ONNX models. I rebuilt my original final-year project with more attention to its architecture and security.
+- **[ZOLA](https://github.com/MSpider3/ZOLA-Voice-typing-for-Linux)** — Local voice typing for Wayland, designed to run on modest hardware.
+- **[Sentinel Recreated](https://github.com/MSpider3/Sentinel-Recreated)** — Face authentication for Linux with Rust, ONNX models, anti-spoofing and PAM integration.
+- **[Tempo](https://github.com/MSpider3/Tempo)** — A video editor for people whose laptops aren't particularly good at video editing. Still in alpha.
+- **[WayKVM](https://github.com/MSpider3/WayKVM)** — Sharing a keyboard and mouse between Linux and Windows over an encrypted connection.
 
-**[AEGIS](https://github.com/MSpider3/AEGIS)** — An experiment in offline image protection, adversarial face cloaking and invisible watermarking using Python and Rust.
+### Personal side projects
 
-**[Tempo](https://github.com/MSpider3/Tempo)** — A video editor for people whose laptops aren't particularly good at video editing. Still in alpha.
-
-**[WayKVM](https://github.com/MSpider3/WayKVM)** — Sharing a keyboard and mouse between my Linux and Windows machines over an encrypted connection.
-
-**[My AI Skills](https://github.com/MSpider3/my-ai-skills)** — My own development workflows and a curated collection of skills for AI coding agents, including CodeMap.
-
-I also built [Quantum Tutor](https://github.com/MSpider3/Quantum_Tutor_Chatbot), a RAG-based quantum computing tutor, during the IBM Research Global Mentorship Program (2025).
+- **[My AI Skills](https://github.com/MSpider3/my-ai-skills)** — My own AI agent development workflows and curated skills, including CodeMap, Swarm, Skill Select and Prompt Improvement.
+- **[Phainon Niri rice](https://github.com/MSpider3/Phainon_niri_rice)** — Three fantasy-inspired desktop forms built on Niri and DankMaterialShell.
 
 [See all my repositories →](https://github.com/MSpider3?tab=repositories)
 
@@ -44,13 +44,15 @@ I also built [Quantum Tutor](https://github.com/MSpider3/Quantum_Tutor_Chatbot),
 
 I'm still learning C++ and Unreal Engine. There's a lot I want to do in game AI.
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset=".readme/desktop-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/desktop-day.svg"><img src=".readme/desktop-night.svg" width="100%" alt="My Linux setup"></picture></h2>
+## My technology constellation
 
-Fedora, Niri, DankMaterialShell, and more time spent on desktop customization than I'd care to admit.
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/toolkit-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/toolkit-day.svg"><img src=".readme/toolkit-night.svg" width="100%" alt="Core languages: Python and Rust. AI and ML: PyTorch, ONNX Runtime, Whisper, OpenCV, RAG. Linux systems: Wayland, systemd, PAM, D-Bus, evdev/uinput. Backend and engineering: FastAPI, SQLite, Git, profiling and testing."></picture>
 
-<a href="https://github.com/MSpider3/Phainon_niri_rice"><img src="https://raw.githubusercontent.com/MSpider3/Phainon_niri_rice/main/screenshots/phainon-desktop.jpg" width="100%" alt="My actual Phainon-themed Fedora Niri desktop"></a>
+## Contribution clock
 
-[Phainon Niri rice](https://github.com/MSpider3/Phainon_niri_rice)
+<picture><source media="(prefers-color-scheme: dark)" srcset=".readme/commit-clock-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/commit-clock-day.svg"><img src=".readme/commit-clock-night.svg" width="100%" alt="Solar commit clock showing twelve calendar months of public GitHub commits. Monthly activity and exact counts are included in the image."></picture>
+
+<sub>Inspired by the sun clock in my Phainon rice. Each petal represents one month; its length and brightness follow commit activity. Uses GitHub's public default-branch commit search, so this can differ from the profile contribution calendar. The current month is month-to-date; the artwork refreshes daily.</sub>
 
 <div align="center">
 
