@@ -3,6 +3,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".readme/header-night.svg"><source media="(prefers-color-scheme: light)" srcset=".readme/header-day.svg"><img src=".readme/header-night.svg" width="100%" alt="Mehul Golecha / MSpider3 — AI, Linux and things I make. Python, Rust, open source."></picture>
 
+<p><strong>Portfolio</strong> &nbsp;·&nbsp; <a href="https://mehulgolecha.vercel.app/">mehulgolecha.vercel.app</a> &nbsp;·&nbsp; <a href="https://mspider3.vercel.app/">mspider3.vercel.app</a></p>
+
 </div>
 
 <!-- profile-panels:start -->
